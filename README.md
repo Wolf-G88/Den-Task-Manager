@@ -21,7 +21,7 @@ figures. The About page shows the live reading on your computer.
 
 ## Install
 
-- Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.0_amd64.deb`
+- Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.1_amd64.deb`
 - Anywhere else: unpack the archive and run `./install.sh`, or just run `./den-task-manager`
 
 It speaks Wayland and X11 directly and picks the one the desktop uses.

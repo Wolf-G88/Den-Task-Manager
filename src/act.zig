@@ -132,9 +132,11 @@ pub fn location(pid: i32, name: []const u8) void {
 
 // ---------------------------------------------------------------- services
 
-pub const Service = struct { unit: []const u8, active: []const u8, sub: []const u8, desc: []const u8, user: bool };
+/// `unit` is the exact name systemd wants, `name` the readable one.
+pub const Service = struct { unit: []const u8, name: []const u8, active: []const u8, sub: []const u8, desc: []const u8, user: bool };
 pub var services: std.ArrayList(Service) = .empty;
 var texts: [2][]u8 = .{ &.{}, &.{} };
+var names = std.heap.ArenaAllocator.init(gpa);
 pub const Job = struct { pid: i32 = 0, fd: posix.fd_t = -1, out: std.ArrayList(u8) = .empty };
 pub var jobs: [2]Job = .{ .{}, .{} };
 pub var service_note: []const u8 = "";
@@ -171,8 +173,28 @@ pub fn readJob(i: usize) bool {
     return true;
 }
 
+/// Removes ".service" and turns systemd's \x2d back into the dash it stands for.
+fn plain(out: []u8, unit: []const u8) []const u8 {
+    const u = unit[0 .. unit.len - ".service".len];
+    var n: usize = 0;
+    var i: usize = 0;
+    while (i < u.len) : (n += 1) {
+        out[n] = u[i];
+        if (u[i] == '\\' and i + 4 <= u.len and u[i + 1] == 'x') {
+            const v = std.fmt.parseInt(u8, u[i + 2 ..][0..2], 16) catch 0;
+            if (v >= 32 and v != 127) {
+                out[n] = v;
+                i += 3;
+            }
+        }
+        i += 1;
+    }
+    return out[0..n];
+}
+
 fn rebuild() void {
     services.clearRetainingCapacity();
+    _ = names.reset(.retain_capacity);
     for (texts, 0..) |t, i| {
         var it = std.mem.splitScalar(u8, t, '\n');
         while (it.next()) |l| {
@@ -182,7 +204,8 @@ fn rebuild() void {
             if (std.mem.eql(u8, load, "not-found") or !std.mem.endsWith(u8, unit, ".service")) continue;
             const active = f.next() orelse continue;
             const sub = f.next() orelse continue;
-            services.append(gpa, .{ .unit = unit, .active = active, .sub = sub, .desc = std.mem.trim(u8, f.rest(), " "), .user = i == 1 }) catch return;
+            const room = names.allocator().alloc(u8, unit.len) catch return;
+            services.append(gpa, .{ .unit = unit, .name = plain(room, unit), .active = active, .sub = sub, .desc = std.mem.trim(u8, f.rest(), " "), .user = i == 1 }) catch return;
         }
     }
     service_note = if (services.items.len == 0) "systemd gave no list of services." else "";
@@ -194,14 +217,15 @@ pub fn dropServices() void {
         t.* = &.{};
     }
     services.clearAndFree(gpa);
+    _ = names.reset(.free_all);
 }
 
-pub fn service(verb: [:0]const u8, unit: []const u8, user: bool) void {
+pub fn service(verb: [:0]const u8, unit: []const u8, name: []const u8, user: bool) void {
     const z = gpa.dupeZ(u8, unit) catch return;
     defer gpa.free(z);
     const r = apps.spawn(&.{ "systemctl", if (user) "--user" else "--system", verb, z }, false) orelse return say(true, "Could not start systemctl", .{});
     watch = r.pid;
-    say(false, "systemctl {s} {s}", .{ verb, unit });
+    say(false, "systemctl {s} {s}", .{ verb, name[0..@min(name.len, 180)] });
 }
 
 /// Collects helpers that have finished.
@@ -217,6 +241,15 @@ pub fn reap() bool {
             if (st != 0) say(true, "The service did not change. systemctl gave exit code {d}", .{(st >> 8) & 255});
         }
     }
+}
+
+test "service names read as people write them" {
+    var b: [64]u8 = undefined;
+    try std.testing.expectEqualStrings("app-gnome-keyring-ssh@autostart", plain(&b, "app-gnome\\x2dkeyring\\x2dssh@autostart.service"));
+    try std.testing.expectEqualStrings("ssh", plain(&b, "ssh.service"));
+    try std.testing.expectEqualStrings("odd\\x2", plain(&b, "odd\\x2.service"));
+    try std.testing.expectEqualStrings("odd\\xzz", plain(&b, "odd\\xzz.service"));
+    try std.testing.expectEqualStrings("odd\\x00", plain(&b, "odd\\x00.service"));
 }
 
 test "acts on the right process only" {

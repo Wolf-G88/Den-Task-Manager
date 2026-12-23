@@ -549,7 +549,7 @@ fn press(n: u8, double: bool) void {
                 .svc_start => "start",
                 .svc_stop => "stop",
                 else => "restart",
-            }, s.unit, s.user);
+            }, s.unit, s.name, s.user);
         },
         .none, .table, .menu, .menu_item, .dismiss, .yes, .no => {},
         else => setting(h),
@@ -627,6 +627,7 @@ fn setting(h: ui.Hit) void {
             updateScale();
         },
         .interval => s.refresh = ui.intervals[h.i],
+        .degrees => s.fahrenheit = h.i == 1,
         .toggle => {
             if (h.i == 0) s.confirm = !s.confirm else s.kernel_threads = !s.kernel_threads;
             sys.kernel_threads = s.kernel_threads;

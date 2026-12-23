@@ -28,6 +28,7 @@ pub const Settings = struct {
     refresh: f32 = 2,
     kernel_threads: bool = false,
     confirm: bool = true,
+    fahrenheit: bool = false,
     sort: []const u8 = "cpu",
     descending: bool = true,
     width: i32 = 1180,

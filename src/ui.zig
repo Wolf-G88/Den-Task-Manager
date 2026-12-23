@@ -16,7 +16,7 @@ const gpa = std.heap.c_allocator;
 pub const Page = enum { processes, performance, applications, services, resources, settings, about };
 const nav = [_]struct { []const u8, Icon }{ .{ "Processes", .pulse }, .{ "Performance", .bars }, .{ "Applications", .grid }, .{ "Services", .gear }, .{ "Resources", .chip }, .{ "Settings", .sliders }, .{ "About", .info } };
 
-pub const Act = enum { none, title, min, max, close, page, options, end, pause, refresh, priority, search, header, row, scrollbar, table, menu, menu_item, dismiss, yes, no, skin, colors, icons, scene, font, field, unset_color, size, scale, interval, toggle, folder, svc_start, svc_stop, svc_restart };
+pub const Act = enum { none, title, min, max, close, page, options, end, pause, refresh, priority, search, header, row, scrollbar, table, menu, menu_item, dismiss, yes, no, skin, colors, icons, scene, font, field, unset_color, size, scale, interval, toggle, degrees, folder, svc_start, svc_stop, svc_restart };
 pub const Hit = struct { r: Rect, act: Act, i: usize = 0 };
 pub var hits: std.ArrayList(Hit) = .empty;
 
@@ -299,7 +299,7 @@ pub fn rebuild() void {
         },
         .services => {
             for (act.services.items, 0..) |s, i| {
-                if (q.len > 0 and std.ascii.indexOfIgnoreCase(s.unit, q) == null and std.ascii.indexOfIgnoreCase(s.desc, q) == null) continue;
+                if (q.len > 0 and std.ascii.indexOfIgnoreCase(s.name, q) == null and std.ascii.indexOfIgnoreCase(s.desc, q) == null) continue;
                 view.append(gpa, @intCast(i)) catch return;
             }
             std.sort.pdq(u32, view.items, {}, lessService);
@@ -359,7 +359,7 @@ fn lessService(_: void, i: u32, j: u32) bool {
         else => std.math.Order.eq,
     };
     if (o != .eq) return (o == .lt) != svc_down;
-    const u = std.ascii.orderIgnoreCase(a.unit, b.unit);
+    const u = std.ascii.orderIgnoreCase(a.name, b.name);
     if (u == .eq) return i < j;
     return (u == .lt) != (svc_down and svc_sort == .unit);
 }
@@ -822,7 +822,7 @@ fn services(r: Rect) void {
         const run = std.mem.eql(u8, s.active, "active");
         const bad = std.mem.eql(u8, s.active, "failed");
         c.disc(@floatFromInt(xs[0].x + S(12)), @floatFromInt(q.r.y + @divTrunc(q.r.h, 2)), 4 * scale, if (bad) col(.danger) else if (run) col(.good) else gfx.mix(col(.panel), col(.dim), 110));
-        label(xs[0].x + S(28), q.r.y, q.r.h, s.unit[0 .. s.unit.len - 8], k, xs[0].w - S(34));
+        label(xs[0].x + S(28), q.r.y, q.r.h, s.name, k, xs[0].w - S(34));
         nums(&xs, t.n, 1, q.r, s.sub, if (run) k else d);
         nums(&xs, t.n, 2, q.r, if (s.user) "you" else "system", d);
         nums(&xs, t.n, 3, q.r, s.desc, d);
@@ -925,6 +925,9 @@ fn fact(x: i32, y: *i32, w: i32, k: []const u8, v: []const u8) void {
     label(x + S(100), y.*, S(26), v, col(.text), w - S(100));
     y.* += S(26);
 }
+fn degrees(v: f32) []const u8 {
+    return if (cfg.s.fahrenheit) tmp("{d:.0} °F", .{v * 1.8 + 32}) else tmp("{d:.0} °C", .{v});
+}
 fn resources(r: Rect) void {
     const old = c.push(r);
     defer c.clip = old;
@@ -960,7 +963,7 @@ fn resources(r: Rect) void {
     for (sys.temps.items) |*q| {
         label(rx + S(14), y, S(26), q.name[0..q.len], col(.text), @divTrunc(iw, 2) - S(8));
         hbar(.{ .x = rx + S(14) + @divTrunc(iw, 2), .y = y + S(7), .w = @divTrunc(iw, 2) - S(60), .h = S(12) }, q.c / 100, if (q.c >= 85) col(.danger) else col(.accent));
-        rightText(.{ .x = rx + S(14) + iw - S(54), .y = y, .w = S(54), .h = S(26) }, tmp("{d:.0} °C", .{q.c}), if (q.c >= 85) col(.danger) else col(.text));
+        rightText(.{ .x = rx + S(14) + iw - S(54), .y = y, .w = S(54), .h = S(26) }, degrees(q.c), if (q.c >= 85) col(.danger) else col(.text));
         y += S(28);
     }
 
@@ -1162,6 +1165,12 @@ fn settings(r: Rect) void {
         var f = section(x, &y, "Processes", w);
         chip(&f, "Ask before ending", cfg.s.confirm, .toggle, 0);
         chip(&f, "Show kernel threads", cfg.s.kernel_threads, .toggle, 1);
+        y = f.y + S(44);
+    }
+    {
+        var f = section(x, &y, "Temperature", w);
+        chip(&f, "Celsius", !cfg.s.fahrenheit, .degrees, 0);
+        chip(&f, "Fahrenheit", cfg.s.fahrenheit, .degrees, 1);
         y = f.y + S(44);
     }
     {
