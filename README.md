@@ -2,11 +2,23 @@
 
 # Den Task Manager
 
-A small, fast task manager for Linux, written in Zig. One static program: no
-toolkit, no background service, no indexer, no telemetry.
+A small, fast task manager for Linux, written in Zig. It shows what your computer
+is doing and lets you end, suspend or reprioritize programs, and you can make it
+look the way you want.
 
-Measured on Linux (Ubuntu 24.04 in a 4-core virtual machine, about 900 processes
-running, refreshing every 2 seconds, version 0.1.0):
+- **One static program.** No Qt or GTK, no background service, no indexer, no telemetry.
+- **Light.** Made to stay under 8 MB of memory and close to 0% CPU. See the measurements below.
+- **Processes, applications and services** in lists you can search and sort.
+- **A bar for every CPU core**, memory bars, and disk and network graphs.
+- **Disks and temperatures**, in Celsius or Fahrenheit.
+- **Your own look.** Colors, font, icons and background scene, one by one or together as a skin.
+- **Wayland and X11**, Debian-based systems first.
+
+## Measurements
+
+Design target: under 8 MB of memory. Measured on Linux (Ubuntu 24.04 in a 4-core
+virtual machine, about 900 processes running, refreshing every 2 seconds,
+version 0.1.0):
 
 | | Memory (RSS) | CPU, whole machine |
 | --- | --- | --- |
@@ -15,14 +27,17 @@ running, refreshing every 2 seconds, version 0.1.0):
 | X11, 3840x2160 | 3.4 MB | 0.45% |
 | Performance page | 2.7 MB | 0.06% |
 
-The first frame is on screen about 25 ms after the start. The window's own
-pixels are held by the desktop, as for every program, and are not in these
-figures. The About page shows the live reading on your computer.
+Version 0.1.1 measured 2.6 MB on Wayland with about 20 processes running. The
+first frame is on screen about 25 ms after the start. The window's own pixels
+are held by the desktop, as for every program, and are not in these figures. The About page shows the live reading on your computer.
 
 ## Install
 
-- Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.1_amd64.deb`
-- Anywhere else: unpack the archive and run `./install.sh`, or just run `./den-task-manager`
+There is no ready-made download yet. Until there is, `pkg/make.sh` builds the
+packages into `dist/`, see [Building](#building). Then:
+
+- Debian, Ubuntu and Kubuntu: `sudo apt install ./dist/den-task-manager_0.1.1_amd64.deb`
+- Anywhere else: unpack the archive from `dist/` and run `./install.sh`, or just run `./den-task-manager`
 
 It speaks Wayland and X11 directly and picks the one the desktop uses.
 `DEN_DISPLAY=x11` forces X11.
@@ -36,13 +51,17 @@ It speaks Wayland and X11 directly and picks the one the desktop uses.
 | Applications | open applications with all their processes added up |
 | Services | systemd services, yours and the system's: start, stop, restart |
 | Resources | OS, kernel, uptime, CPU, RAM, disks, temperatures |
+| Settings | colors, font, icons, scene, skins, refresh rate, Celsius or Fahrenheit |
+| About | version, and the program's own live memory and CPU use |
+
+### Keys
 
 | Keys | Action |
 | --- | --- |
 | Ctrl+Shift+Esc or Ctrl+Alt+Esc | open Den Task Manager from anywhere (KDE Plasma) |
 | just type, or Ctrl+F | search |
 | Delete, Shift+Delete | end, force end |
-| Enter or double click | show the program's file in Den Penthouse |
+| Enter or double click | show the program's file in Den Penthouse, a companion Wolf Tech app |
 | right click | suspend, resume, priority and the rest |
 | F5, Ctrl+1 to 7, Ctrl+Q | refresh, pages, quit |
 
@@ -51,6 +70,8 @@ until you press one. If something else already has one of them, Plasma leaves it
 there. Change them in System Settings, Keyboard, Shortcuts. On other desktops,
 add a shortcut for the command `den-task-manager`. Starting it while it is open
 brings the open window to the front.
+
+### What the numbers mean
 
 CPU is the share of the whole machine. Memory is what the kernel calls resident
 size (RES in top). Network per process counts TCP, because Linux keeps no such
@@ -99,6 +120,12 @@ Zig 0.15.2. `zig build --release=safe`, `zig build test`, and `pkg/make.sh` for
 the packages. To change the logo, replace `art/logo.png` and run `pkg/icons.sh`.
 `pkg/repo.sh` updates the APT repository. `vendor/` holds the public domain stb
 headers.
+
+## Status
+
+Version 0.1.1 has everything described here. Still to come: the final logo (the
+logo and scene are placeholders for now), then an APT repository, so it can be
+installed and updated through KDE Discover.
 
 ## License
 
