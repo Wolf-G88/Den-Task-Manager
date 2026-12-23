@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wolf_g88.den_task_manager</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Den Task Manager</name>
+  <summary>Small, fast task manager</summary>
+  <developer id="io.github.wolf_g88">
+    <name>Wolf Tech</name>
+  </developer>
+  <description>
+    <p>Den Task Manager shows what your computer is doing, in one small program. Nothing runs in the background: no daemon, no indexer, no telemetry.</p>
+    <p>What it does:</p>
+    <ul>
+      <li>Processes with CPU, memory, disk, network, user and threads, with search and sorting</li>
+      <li>A usage bar for every processor core, memory bars, disk and network graphs</li>
+      <li>Applications, services, disks and temperatures</li>
+      <li>End, suspend, resume, change priority, and show a program's file in Den Penthouse</li>
+      <li>Your own colors, font, icons and scene, one by one or together as a skin</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/Wolf-G88/Den-Task-Manager</url>
+  <url type="bugtracker">https://github.com/Wolf-G88/Den-Task-Manager/issues</url>
+  <url type="vcs-browser">https://github.com/Wolf-G88/Den-Task-Manager</url>
+  <launchable type="desktop-id">den-task-manager.desktop</launchable>
+  <icon type="stock">den-task-manager</icon>
+  <categories>
+    <category>System</category>
+    <category>Monitor</category>
+  </categories>
+  <keywords>
+    <keyword>process</keyword>
+    <keyword>task</keyword>
+    <keyword>performance</keyword>
+  </keywords>
+  <provides>
+    <binary>den-task-manager</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <branding>
+    <color type="primary" scheme_preference="light">#5bbcff</color>
+    <color type="primary" scheme_preference="dark">#14171c</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-22">
+      <description>
+        <p>First version.</p>
+      </description>
+    </release>
+  </releases>
+</component>
