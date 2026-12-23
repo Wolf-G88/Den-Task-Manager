@@ -39,7 +39,7 @@ pub const atom_names = [_][:0]const u8{
     "WM_PROTOCOLS",                 "WM_DELETE_WINDOW",             "_NET_WM_NAME",         "UTF8_STRING",
     "_NET_WM_ICON",                 "_NET_WM_PID",                  "_NET_WM_STATE",        "_NET_WM_STATE_HIDDEN",
     "_NET_WM_STATE_MAXIMIZED_VERT", "_NET_WM_STATE_MAXIMIZED_HORZ", "_NET_WM_MOVERESIZE",   "WM_CHANGE_STATE",
-    "_MOTIF_WM_HINTS",
+    "_MOTIF_WM_HINTS",              "_NET_ACTIVE_WINDOW",
 };
 
 fd: posix.fd_t,
@@ -406,6 +406,10 @@ pub fn drag(x: *X, e: win_.Edge) void {
 }
 pub fn minimize(x: *X) void {
     x.rootMsg(x.atom("WM_CHANGE_STATE"), .{ 3, 0, 0, 0, 0 });
+}
+pub fn raise(x: *X) void {
+    x.map(); // a minimized window is unmapped
+    x.rootMsg(x.atom("_NET_ACTIVE_WINDOW"), .{ 2, 0, 0, 0, 0 }); // 2: the user asked for it
 }
 pub fn toggleMax(x: *X) void {
     x.rootMsg(x.atom("_NET_WM_STATE"), .{ 2, x.atom("_NET_WM_STATE_MAXIMIZED_VERT"), x.atom("_NET_WM_STATE_MAXIMIZED_HORZ"), 1, 0 });

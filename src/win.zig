@@ -88,6 +88,10 @@ pub fn drag(e: Edge) void {
 pub fn minimize() void {
     if (wayland) w.minimize() else x.minimize();
 }
+/// Brings the window to the front. `token` is the desktop's permission for it.
+pub fn raise(token: []const u8) void {
+    if (wayland) w.raise(token) else x.raise();
+}
 pub fn toggleMax() void {
     if (wayland) w.toggleMax() else x.toggleMax();
 }

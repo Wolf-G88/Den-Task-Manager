@@ -10,9 +10,9 @@ const Event = win_.Event;
 const gpa = std.heap.c_allocator;
 const W = @This();
 
-const Global = enum { wl_compositor, wl_shm, xdg_wm_base, wl_seat, wp_cursor_shape_manager_v1, wp_viewporter, wp_fractional_scale_manager_v1 };
+const Global = enum { wl_compositor, wl_shm, xdg_wm_base, wl_seat, wp_cursor_shape_manager_v1, wp_viewporter, wp_fractional_scale_manager_v1, xdg_activation_v1 };
 /// The newest version of each this file understands.
-const versions = [_]u32{ 4, 1, 6, 5, 1, 1, 1 };
+const versions = [_]u32{ 4, 1, 6, 5, 1, 1, 1, 1 };
 
 fd: posix.fd_t,
 out: std.ArrayList(u8) = .empty,
@@ -35,6 +35,7 @@ keyboard: u32 = 0,
 shape: u32 = 0,
 arrow: u32 = 0, // own cursor picture, for desktops without cursor shapes
 scale: f32 = 1,
+title: []const u8 = "",
 size: [2]i32 = .{ 0, 0 }, // logical
 configured: bool = false,
 pending: [2]i32 = .{ 0, 0 },
@@ -59,6 +60,7 @@ click_at: [2]i32 = @splat(-99),
 keys: xkb = .{},
 mods: u32 = 0,
 group: u32 = 0,
+focused: bool = false,
 rate: i32 = 25,
 delay: i32 = 500,
 held: ?u32 = null,
@@ -242,6 +244,7 @@ fn event(w: *W, obj: u32, op: u16, r: *In) !void {
             w.req(w.keyboard, 0, &.{});
             w.keyboard = 0;
             w.held = null;
+            w.focused = false;
             w.mods = 0;
         }
         if (caps & 1 != 0 and w.pointer == 0) {
@@ -259,6 +262,8 @@ fn event(w: *W, obj: u32, op: u16, r: *In) !void {
     } else if (obj == w.xdg) {
         w.req(w.xdg, 4, &.{r.u()});
         const n = if (w.pending[0] > 0) w.pending else w.size;
+        // Shown again: the desktop kept none of the old picture.
+        if (!w.configured) w.push(.expose);
         w.configured = true;
         w.size = n;
         w.push(.{ .resize = w.pixels() });
@@ -359,7 +364,11 @@ fn keyEvent(w: *W, op: u16, r: *In) !void {
             defer posix.munmap(m);
             w.keys.parse(m);
         },
-        2 => w.held = null,
+        1 => w.focused = true,
+        2 => {
+            w.focused = false;
+            w.held = null;
+        },
         3 => {
             w.serial = r.u();
             _ = r.u();
@@ -454,15 +463,21 @@ pub fn open(w: *W, width: i32, height: i32, title: []const u8) !void {
     w.req(w.g(.xdg_wm_base), 2, &.{ w.xdg, w.surface });
     w.top = w.id();
     w.req(w.xdg, 1, &.{w.top});
-    for ([_]u16{ 2, 3 }, [_][]const u8{ title, "den-task-manager" }) |op, t| {
+    w.title = title;
+    w.introduce();
+    try w.roundtrip();
+    while (!w.configured) if (!try w.message()) try w.fill();
+}
+
+/// Tells the desktop about the window and asks it for a size.
+fn introduce(w: *W) void {
+    for ([_]u16{ 2, 3 }, [_][]const u8{ w.title, "den-task-manager" }) |op, t| {
         var a: Args = .{};
         a.s(t);
         w.send(w.top, op, &a);
     }
     w.req(w.top, 8, &.{ 640, 420 });
     w.req(w.surface, 6, &.{});
-    try w.roundtrip();
-    while (!w.configured) if (!try w.message()) try w.fill();
 }
 
 pub fn ready(w: *W) bool {
@@ -605,6 +620,23 @@ pub fn drag(w: *W, e: win_.Edge) void {
 }
 pub fn minimize(w: *W) void {
     w.req(w.top, 13, &.{});
+}
+/// A Wayland window comes to the front only with the token its launcher got.
+/// Without one it is taken away and shown again, as a new window would be.
+pub fn raise(w: *W, token: []const u8) void {
+    if (token.len > 0 and token.len < 400 and w.g(.xdg_activation_v1) != 0) {
+        var a: Args = .{};
+        a.s(token);
+        a.u(w.surface);
+        return w.send(w.g(.xdg_activation_v1), 2, &a);
+    }
+    if (w.focused or !w.configured) return;
+    w.req(w.surface, 1, &.{ 0, 0, 0 });
+    w.req(w.surface, 6, &.{});
+    w.configured = false;
+    w.frame = 0;
+    if (w.maxed) w.req(w.top, 9, &.{});
+    w.introduce();
 }
 pub fn toggleMax(w: *W) void {
     w.req(w.top, if (w.maxed) 10 else 9, &.{});

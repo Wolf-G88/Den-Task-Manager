@@ -9,6 +9,7 @@ const sys = @import("sys.zig");
 const cfg = @import("config.zig");
 const apps = @import("apps.zig");
 const act = @import("act.zig");
+const single = @import("single.zig");
 const ui = @import("ui.zig");
 const options = @import("options");
 const gpa = std.heap.c_allocator;
@@ -17,7 +18,8 @@ const K = win.K;
 const help =
     \\Den Task Manager, a small and fast task manager
     \\
-    \\  den-task-manager                     open the window
+    \\  den-task-manager                     open the window, or bring the
+    \\                                       open one to the front
     \\  den-task-manager --page NAME         open on processes, performance, applications,
     \\                                       services, resources, settings or about
     \\  den-task-manager --check-skin DIR    say whether a skin folder can be used
@@ -61,6 +63,7 @@ pub fn main() u8 {
 fn realMain() !u8 {
     const t0 = std.time.microTimestamp();
     const args = try std.process.argsAlloc(gpa);
+    var asked: []const u8 = "";
     var i: usize = 1;
     while (i < args.len) : (i += 1) {
         const a = args[i];
@@ -82,10 +85,12 @@ fn realMain() !u8 {
         }
         if (std.mem.eql(u8, a, "--page") and i + 1 < args.len) {
             i += 1;
-            ui.page = std.meta.stringToEnum(ui.Page, args[i]) orelse ui.page;
+            asked = args[i];
+            ui.page = std.meta.stringToEnum(ui.Page, asked) orelse ui.page;
         }
     }
     posix.sigaction(posix.SIG.PIPE, &.{ .handler = .{ .handler = posix.SIG.IGN }, .mask = posix.sigemptyset(), .flags = 0 }, null);
+    if (single.handOver(asked)) return 0;
     cfg.load();
     ui.sort = std.meta.stringToEnum(ui.Key, cfg.s.sort) orelse .cpu;
     ui.down = cfg.s.descending;
@@ -121,15 +126,20 @@ fn realMain() !u8 {
             traced = true;
         }
         try win.flush();
-        var p: [3]posix.pollfd = undefined;
+        var p: [4]posix.pollfd = undefined;
         p[0] = .{ .fd = win.fd(), .events = posix.POLL.IN, .revents = 0 };
-        for (act.jobs, p[1..]) |j, *q| q.* = .{ .fd = j.fd, .events = posix.POLL.IN, .revents = 0 };
+        p[3] = .{ .fd = single.fd, .events = posix.POLL.IN, .revents = 0 };
+        for (act.jobs, p[1..3]) |j, *q| q.* = .{ .fd = j.fd, .events = posix.POLL.IN, .revents = 0 };
         var wait: i64 = @max(0, next - std.time.milliTimestamp());
         if (win.repeatIn(std.time.milliTimestamp())) |r| wait = @min(wait, r);
         _ = try posix.poll(&p, @intCast(@min(wait, 60_000)));
         for (0..2) |j| if (p[1 + j].revents != 0 and act.readJob(j)) {
             ui.rebuild();
             dirty = true;
+        };
+        if (p[3].revents != 0) if (single.take()) |c| {
+            if (std.meta.stringToEnum(ui.Page, c.page())) |g| enter(g);
+            win.raise(c.token());
         };
     }
     cfg.s.width = @intFromFloat(@as(f32, @floatFromInt(size[0])) / win_scale);

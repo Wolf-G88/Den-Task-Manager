@@ -8,5 +8,6 @@ Icon=den-task-manager
 Terminal=false
 Categories=System;Monitor;
 StartupNotify=false
+X-KDE-Shortcuts=Ctrl+Shift+Esc,Ctrl+Alt+Esc
 StartupWMClass=den-task-manager
 Keywords=process;task;kill;cpu;memory;performance;monitor;services;

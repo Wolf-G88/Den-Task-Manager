@@ -39,11 +39,18 @@ It speaks Wayland and X11 directly and picks the one the desktop uses.
 
 | Keys | Action |
 | --- | --- |
+| Ctrl+Shift+Esc or Ctrl+Alt+Esc | open Den Task Manager from anywhere (KDE Plasma) |
 | just type, or Ctrl+F | search |
 | Delete, Shift+Delete | end, force end |
 | Enter or double click | show the program's file in Den Penthouse |
 | right click | suspend, resume, priority and the rest |
 | F5, Ctrl+1 to 7, Ctrl+Q | refresh, pages, quit |
+
+Plasma itself listens for these two shortcuts, so nothing of Den Task Manager runs
+until you press one. If something else already has one of them, Plasma leaves it
+there. Change them in System Settings, Keyboard, Shortcuts. On other desktops,
+add a shortcut for the command `den-task-manager`. Starting it while it is open
+brings the open window to the front.
 
 CPU is the share of the whole machine. Memory is what the kernel calls resident
 size (RES in top). Network per process counts TCP, because Linux keeps no such
