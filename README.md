@@ -33,11 +33,23 @@ are held by the desktop, as for every program, and are not in these figures. The
 
 ## Install
 
-Download it from [Releases](https://github.com/Wolf-G88/Den-Task-Manager/releases),
-or build it yourself with `pkg/make.sh`, see [Building](#building). Then:
+Debian, Ubuntu and Kubuntu: add the repository once, then install and update
+in Discover or with apt.
 
-- Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.2_amd64.deb`
+```sh
+sudo mkdir -p /etc/apt/keyrings
+sudo wget -O /etc/apt/keyrings/den-task-manager.gpg https://wolf-g88.github.io/Den-Task-Manager/den-task-manager.gpg
+sudo wget -O /etc/apt/sources.list.d/den-task-manager.sources https://wolf-g88.github.io/Den-Task-Manager/den-task-manager.sources
+sudo apt update
+sudo apt install den-task-manager
+```
+
+Other ways, from [Releases](https://github.com/Wolf-G88/Den-Task-Manager/releases):
+
+- A downloaded package: `sudo apt install ./den-task-manager_0.1.2_amd64.deb`
 - Anywhere else: unpack the archive and run `./install.sh`, or just run `./den-task-manager`
+
+To build it yourself, see [Building](#building).
 
 It speaks Wayland and X11 directly and picks the one the desktop uses.
 `DEN_DISPLAY=x11` forces X11.
@@ -118,14 +130,14 @@ folder. One that fails is not applied and Settings says why.
 
 Zig 0.15.2. `zig build --release=safe`, `zig build test`, and `pkg/make.sh` for
 the packages. To change the logo, replace `art/logo.png` and run `pkg/icons.sh`.
-`pkg/repo.sh` updates the APT repository. `vendor/` holds the public domain stb
+`pkg/repo.sh` updates the APT repository, which lives in the
+`gh-pages` branch. `vendor/` holds the public domain stb
 headers.
 
 ## Status
 
 Version 0.1.2 has everything described here. The built-in scene picture is still
-a placeholder. Still to come: an APT repository, so it can be installed and
-updated through KDE Discover.
+a placeholder.
 
 ## License
 

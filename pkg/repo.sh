@@ -2,9 +2,12 @@
 # Adds the .deb in dist/ to the APT repository, then rebuilds its lists and
 # signs them. The signing key comes from GNUPGHOME and is never written here.
 #   pkg/make.sh && GNUPGHOME=/path/to/key pkg/repo.sh CHECKOUT_OF_gh-pages
+# Without GNUPGHOME it leaves the signing to the computer that has the key: sign
+# dists/stable/Release there with the two gpg lines below, bring back InRelease
+# and Release.gpg, and don't change anything in between.
 # Needs apt-utils, appstream and gnupg.
 set -euo pipefail
-[ $# = 1 ] && [ -n "${GNUPGHOME:-}" ] || { sed -n '2,5s/^# \{0,1\}//p' "$0"; exit 1; }
+[ $# = 1 ] || { sed -n '2,8s/^# \{0,1\}//p' "$0"; exit 1; }
 out=$(cd "$1" && pwd)
 cd "$(dirname "$0")/.."
 site=https://wolf-g88.github.io/Den-Task-Manager
@@ -46,10 +49,7 @@ apt-ftparchive -o $o::Origin="Den Task Manager" -o $o::Label="Den Task Manager" 
     -o $o::Components=main -o $o::Architectures=amd64 -o $o::Acquire-By-Hash=yes \
     -o $o::Description="Den Task Manager by Wolf Tech" release "$out/dists/stable" | grep -v by-hash > "$d/Release"
 mv "$d/Release" "$out/dists/stable/Release"
-gpg --batch --yes --clearsign -o "$out/dists/stable/InRelease" "$out/dists/stable/Release"
-gpg --batch --yes --armor --detach-sign -o "$out/dists/stable/Release.gpg" "$out/dists/stable/Release"
-
-gpg --batch --yes --export -o "$out/den-task-manager.gpg"
+cp pkg/den-task-manager.gpg "$out/den-task-manager.gpg"
 cat > "$out/den-task-manager.sources" <<S
 Types: deb
 URIs: $site
@@ -59,4 +59,10 @@ Architectures: amd64
 Signed-By: /etc/apt/keyrings/den-task-manager.gpg
 S
 touch "$out/.nojekyll"
+if [ -z "${GNUPGHOME:-}" ]; then
+    echo "$v is in $out, not signed yet. Sign it, then commit and push it to publish."; exit
+fi
+gpg --batch --yes --clearsign -o "$out/dists/stable/InRelease" "$out/dists/stable/Release"
+gpg --batch --yes --armor --detach-sign -o "$out/dists/stable/Release.gpg" "$out/dists/stable/Release"
+gpgv --keyring "$out/den-task-manager.gpg" "$out/dists/stable/InRelease"
 echo "$v is in $out. Commit and push it to publish."
