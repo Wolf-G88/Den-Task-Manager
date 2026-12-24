@@ -1,4 +1,4 @@
-<img src="pkg/icons/256.png" width="128" alt="Den Task Manager logo">
+<img src="art/logo-large.png" width="480" alt="Den Task Manager logo">
 
 # Den Task Manager
 
@@ -27,17 +27,16 @@ version 0.1.0):
 | X11, 3840x2160 | 3.4 MB | 0.45% |
 | Performance page | 2.7 MB | 0.06% |
 
-Version 0.1.1 measured 2.6 MB on Wayland with about 20 processes running. The
-first frame is on screen about 25 ms after the start. The window's own pixels
+Version 0.1.2 measured 2.4 MB on Wayland with about 12 processes running, and
+3.3 MB on the About page, which shows the logo large. The first frame is on screen about 25 ms after the start. The window's own pixels
 are held by the desktop, as for every program, and are not in these figures. The About page shows the live reading on your computer.
 
 ## Install
 
-There is no ready-made download yet. Until there is, `pkg/make.sh` builds the
-packages into `dist/`, see [Building](#building). Then:
+Download it from [Releases](https://github.com/Wolf-G88/Den-Task-Manager/releases/latest). Then:
 
-- Debian, Ubuntu and Kubuntu: `sudo apt install ./dist/den-task-manager_0.1.1_amd64.deb`
-- Anywhere else: unpack the archive from `dist/` and run `./install.sh`, or just run `./den-task-manager`
+- Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.2_amd64.deb`
+- Anywhere else: unpack the archive and run `./install.sh`, or just run `./den-task-manager`
 
 It speaks Wayland and X11 directly and picks the one the desktop uses.
 `DEN_DISPLAY=x11` forces X11.
@@ -123,9 +122,9 @@ headers.
 
 ## Status
 
-Version 0.1.1 has everything described here. Still to come: the final logo (the
-logo and scene are placeholders for now), then an APT repository, so it can be
-installed and updated through KDE Discover.
+Version 0.1.2 has everything described here. The built-in scene picture is still
+a placeholder. Still to come: an APT repository, so it can be installed and
+updated through KDE Discover.
 
 ## License
 

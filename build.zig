@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const version = "0.1.1";
+pub const version = "0.1.2";
 
 pub fn build(b: *std.Build) void {
     // Fully static (musl) and baseline x86-64, so one file runs on any distro.
@@ -12,8 +12,10 @@ pub fn build(b: *std.Build) void {
         fn module(bb: *std.Build, root: []const u8, t: std.Build.ResolvedTarget, o: std.builtin.OptimizeMode, op: *std.Build.Step.Options) *std.Build.Module {
             const m = bb.createModule(.{ .root_source_file = bb.path(root), .target = t, .optimize = o, .strip = o != .Debug, .link_libc = true, .single_threaded = true });
             m.addOptions("options", op);
-            // Swap this one file to change the logo everywhere.
-            m.addAnonymousImport("logo", .{ .root_source_file = bb.path("art/logo.png") });
+            // To change the logo, replace art/logo.png and run pkg/icons.sh.
+            m.addAnonymousImport("logo_small", .{ .root_source_file = bb.path("art/logo-small.png") });
+            m.addAnonymousImport("logo_large", .{ .root_source_file = bb.path("art/logo-large.png") });
+            m.addAnonymousImport("logo_icon", .{ .root_source_file = bb.path("pkg/icons/64.png") });
             m.addAnonymousImport("scene", .{ .root_source_file = bb.path("art/scene.jpg") });
             m.addCSourceFile(.{ .file = bb.path("vendor/stb.c"), .flags = &.{ "-O2", "-fno-sanitize=undefined" } });
             return m;

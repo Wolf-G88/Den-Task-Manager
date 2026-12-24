@@ -212,15 +212,17 @@ fn icon(i: Icon, x: i32, y: i32, z: i32, k: u32) void {
     gfx.icon(&c, i, x, y, z, if (std.mem.eql(u8, cfg.s.icons, "bold")) 3 else 1.8, k);
 }
 
-pub const logo_file = @embedFile("logo");
+/// The logo in a square with empty space above and below, for the desktop.
+pub const logo_icon = @embedFile("logo_icon");
 const Logo = struct { size: i32 = 0, im: gfx.Image = .{} };
 var logos: [3]Logo = .{ .{}, .{}, .{} }; // title bar, About page, its own row
 /// The logo is only ever scaled as a whole: no cutting, no recoloring.
+/// `z` is the side of the square it is centered in.
 fn logo(slot: usize, x: i32, y: i32, z: i32) void {
     const l = &logos[slot];
     if (l.size != z) {
         if (l.im.px.len > 0) gpa.free(l.im.px);
-        l.* = .{ .size = z, .im = apps.fit(logo_file, z) orelse .{} };
+        l.* = .{ .size = z, .im = apps.fit(if (slot == 1) @embedFile("logo_large") else @embedFile("logo_small"), z) orelse .{} };
     }
     c.image(x + @divTrunc(z - l.im.w, 2), y + @divTrunc(z - l.im.h, 2), l.im);
 }
@@ -426,8 +428,8 @@ fn title(r: Rect) void {
     c.fill(r, col(.panel));
     c.fill(.{ .y = r.h - 1, .w = r.w, .h = 1 }, col(.line));
     hit(r, .title, 0);
-    logo(0, S(10), S(6), S(36));
-    text.draw(&c, S(58), 0, r.h, "Den Task Manager", fs() + S(6), col(.text), true, r.w - S(230));
+    logo(0, S(10), S(-3), S(54)); // 54 x 36
+    text.draw(&c, S(76), 0, r.h, "Den Task Manager", fs() + S(6), col(.text), true, r.w - S(248));
     for ([_]struct { Icon, Act }{ .{ .close, .close }, .{ .max, .max }, .{ .min, .min } }, 0..) |b, i| {
         const q: Rect = .{ .x = r.w - S(46) - @as(i32, @intCast(i)) * S(44), .y = S(8), .w = S(38), .h = S(32) };
         const h = hot(q);
@@ -1183,11 +1185,12 @@ fn settings(r: Rect) void {
 }
 
 fn about(r: Rect) void {
-    const z = @min(S(200), @divTrunc(r.h, 3));
+    const z = @min(S(360), @divTrunc(r.h, 2)); // the picture is 3:2
+    const zh = @divTrunc(z * 2, 3);
     const cx = r.x + @divTrunc(r.w, 2);
     var y = r.y + S(20);
-    logo(1, cx - @divTrunc(z, 2), y, z);
-    y += z + S(16);
+    logo(1, cx - @divTrunc(z, 2), y - @divTrunc(z - zh, 2), z);
+    y += zh + S(16);
     const t = "Den Task Manager";
     const big = fs() + S(10);
     text.draw(&c, cx - @divTrunc(text.width(t, big, true), 2), y, S(34), t, big, col(.text), true, r.w);

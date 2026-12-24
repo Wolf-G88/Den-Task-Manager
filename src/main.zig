@@ -279,7 +279,7 @@ fn x11Start() !void {
     const w: i32 = @min(@as(i32, @intFromFloat(@as(f32, @floatFromInt(cfg.s.width)) * win_scale)), x.screen_w);
     const h: i32 = @min(@as(i32, @intFromFloat(@as(f32, @floatFromInt(cfg.s.height)) * win_scale)), x.screen_h);
     x.req(12, 0, &.{ x.win, 4 | 8, @intCast(w), @intCast(h) }, ""); // ConfigureWindow
-    if (apps.fit(ui.logo_file, 64)) |im| {
+    if (apps.fit(ui.logo_icon, 64)) |im| {
         defer gpa.free(im.px);
         const d = try gpa.alloc(u32, im.px.len + 2);
         defer gpa.free(d);
