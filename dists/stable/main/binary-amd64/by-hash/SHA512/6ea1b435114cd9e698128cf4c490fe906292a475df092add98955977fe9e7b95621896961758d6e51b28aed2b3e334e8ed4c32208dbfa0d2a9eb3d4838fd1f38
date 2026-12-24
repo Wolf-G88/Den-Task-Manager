@@ -1,0 +1,20 @@
+Package: den-task-manager
+Architecture: amd64
+Version: 0.1.2
+Priority: optional
+Section: utils
+Maintainer: Wolf Tech <Wolf-G88@users.noreply.github.com>
+Installed-Size: 1860
+Recommends: fonts-dejavu-core | fonts-noto-core
+Suggests: den-penthouse, pkexec, xdg-utils
+Filename: pool/den-task-manager_0.1.2_amd64.deb
+Size: 1358244
+MD5sum: d3b0098536264d4203227206d4918117
+SHA1: 61580fb46aabc6cd0f913f09321d7cf43b79624c
+SHA256: cfe8a59cefbdda3388557a25e83560091e8ab55c27c76a2c7c9828cdf168cdb4
+SHA512: 0296937eed24b37809b1acac482f9bd299dac50d87ad238d26d429ad4e2336160c383e607707d761362316d8996f95a29c16328b44a52b8298fe93280cd8ca8d
+Homepage: https://github.com/Wolf-G88/Den-Task-Manager
+Description: small, fast task manager
+ Den Task Manager shows processes, applications, services and the load of
+ every part of the computer in one static program, with no background services.
+

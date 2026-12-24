@@ -1,0 +1,87 @@
+---
+File: DEP-11
+Version: '1.0'
+Origin: den-task-manager-stable-main
+---
+Type: desktop-application
+ID: io.github.wolf_g88.den_task_manager
+Package: den-task-manager
+ProjectLicense: MIT
+Name:
+  C: Den Task Manager
+Summary:
+  C: Small, fast task manager
+Description:
+  C: >-
+    <p>Den Task Manager shows what your computer is doing, in one small program. Nothing runs in the background: no daemon,
+    no indexer, no telemetry.</p>
+
+    <p>What it does:</p>
+
+    <ul><li>Processes with CPU, memory, disk, network, user and threads, with search and sorting</li><li>A usage bar for every
+    processor core, memory bars, disk and network graphs</li><li>Applications, services, disks and temperatures</li><li>End,
+    suspend, resume, change priority, and show a program's file in Den Penthouse</li><li>Your own colors, font, icons and
+    scene, one by one or together as a skin</li></ul>
+Developer:
+  id: io.github.wolf_g88
+  name:
+    C: Wolf Tech
+Categories:
+- System
+- Monitor
+Keywords:
+  C:
+  - process
+  - task
+  - performance
+Url:
+  homepage: https://github.com/Wolf-G88/Den-Task-Manager
+  bugtracker: https://github.com/Wolf-G88/Den-Task-Manager/issues
+  vcs-browser: https://github.com/Wolf-G88/Den-Task-Manager
+Icon:
+  cached:
+  - name: den-task-manager_den-task-manager.png
+    width: 64
+    height: 64
+  - name: den-task-manager_den-task-manager.png
+    width: 128
+    height: 128
+Launchable:
+  desktop-id:
+  - den-task-manager.desktop
+Supports:
+- control: pointing
+- control: keyboard
+Provides:
+  binaries:
+  - den-task-manager
+Branding:
+  colors:
+  - type: primary
+    scheme-preference: light
+    value: '#5bbcff'
+  - type: primary
+    scheme-preference: dark
+    value: '#14171c'
+Releases:
+- version: 0.1.2
+  type: stable
+  unix-timestamp: 1797984000
+  description:
+    C: >-
+      <p>The final logo.</p>
+- version: 0.1.1
+  type: stable
+  unix-timestamp: 1797984000
+  description:
+    C: >-
+      <p>Ctrl+Shift+Esc or Ctrl+Alt+Esc opens Den Task Manager from anywhere on KDE Plasma. Temperatures in Celsius or Fahrenheit,
+      and service names with plain dashes.</p>
+- version: 0.1.0
+  type: stable
+  unix-timestamp: 1797897600
+  description:
+    C: >-
+      <p>First version.</p>
+ContentRating:
+  oars-1.1: {}

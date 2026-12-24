@@ -1,0 +1,64 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Acquire-By-Hash: yes
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 24 Dec 2026 00:31:54 +0000
+Description: Den Task Manager by Wolf Tech
+Label: Den Task Manager
+Origin: Den Task Manager
+Suite: stable
+MD5Sum:
+ 376b894c28bf44a59e2836da50c2edfa              873 main/binary-amd64/Packages
+ 7ced477b2b46502e7a6c13d3ba91ac45              604 main/binary-amd64/Packages.gz
+ 44b940a10a7a64db5eb9189f12ea45aa             2226 main/dep11/Components-amd64.yml
+ 52ae9bcd268f4b80c0b1b9ba103d23c0             1040 main/dep11/Components-amd64.yml.gz
+ ec87b1260d48ffe203a55c4dc26c9908            30720 main/dep11/icons-128x128.tar
+ 7bb8e15531863ed4d6c9da2dc35b01f0            26470 main/dep11/icons-128x128.tar.gz
+ 3038196e5e66a38924ecb55e4ab822f5            10240 main/dep11/icons-64x64.tar
+ 0cce484c9ac4af421c72765f04234ca7             7794 main/dep11/icons-64x64.tar.gz
+SHA1:
+ 8fde7b1dc80c97a26684e8ff129b72c03c7c5627              873 main/binary-amd64/Packages
+ d41d95028e3fc6647bdbd3d200fac1d5760d0cd9              604 main/binary-amd64/Packages.gz
+ 97dfea2bfec410bd2d8ed754e320d473670904ed             2226 main/dep11/Components-amd64.yml
+ 4dae99dec40c7bd4c2a58172a179627b2954b865             1040 main/dep11/Components-amd64.yml.gz
+ e16090c70b75c78d6ef1e8b01f2e680d9cb11f9d            30720 main/dep11/icons-128x128.tar
+ a1b0fd81446c1b585dafe75dd5594684f223e503            26470 main/dep11/icons-128x128.tar.gz
+ fc18e1429f56bb99d377e57f88020f87f55823c5            10240 main/dep11/icons-64x64.tar
+ b1e41316d2b545866b2af76ced37ad719babd60d             7794 main/dep11/icons-64x64.tar.gz
+SHA256:
+ 290c36a7d4de21c6a8e54e8c51d0fbdd43f97f73cba6ccfe31fe67dd2f625014              873 main/binary-amd64/Packages
+ d7ee5fd2b21ef12797f8c3afcc91212a23367afa3dead99231e89029c3376400              604 main/binary-amd64/Packages.gz
+ 3a501d8328230cdc994026496bc8a22cf71f56a469245f85c9539c1eb7e65d2c             2226 main/dep11/Components-amd64.yml
+ ac0d643881cce5462be4cef93c270e9ad74c68d38ca32f94165b9173ce8842ba             1040 main/dep11/Components-amd64.yml.gz
+ 7961f29000045c9c66ed0d820590b6b3668d0f738b3ff972dc1f70585a23c052            30720 main/dep11/icons-128x128.tar
+ 53cdc62d407def3d5cd9de15d4f2cd04a0a0d41e589cb678cfda03ab4e050498            26470 main/dep11/icons-128x128.tar.gz
+ a236c7c60da0c5c7f4dd8db5bff89d08e59701bf55d5e7e338995b2be9bebcbe            10240 main/dep11/icons-64x64.tar
+ 20e0cbd4003c21546316805ade77f16db06b2e4fb6bab405946051a328132edf             7794 main/dep11/icons-64x64.tar.gz
+SHA512:
+ 6ea1b435114cd9e698128cf4c490fe906292a475df092add98955977fe9e7b95621896961758d6e51b28aed2b3e334e8ed4c32208dbfa0d2a9eb3d4838fd1f38              873 main/binary-amd64/Packages
+ 43bc08f01bb67fd2597a4f7d81de6fc4d0db28cde215c80cba2d14be84125e764c43b464a14cad9443167c85124010f9056afa45f22b9b3170199077e6bb7843              604 main/binary-amd64/Packages.gz
+ 4699b4c5b094909be412483bf8fb5cfdd8e776b5f4b507e8639d29202e098b281de8f47a55a17c44f54d796b4c18c6e7d201e7cc8762291bab5b90986d511d9e             2226 main/dep11/Components-amd64.yml
+ f4b3eb4431e540b45f1f5c95ad20a45446119b5311cb94a9f12f89b15815b19b2331c350f524886d96df96c00d87d7c50ed8934caf203d76696dd649a3bc4bf6             1040 main/dep11/Components-amd64.yml.gz
+ ed363700c688e9a08ccc6dc8161e07f2f7c42569fb60f48786f294736aaa28dcde0397a95bd8c32e83bb23a9fd7cd1b6ae545ef1ee763ce758e92c03d99399c4            30720 main/dep11/icons-128x128.tar
+ 3c0caad28b7bf2201621df649650ccd3f215d9479f06da8f2d511b49c54ddebbbf0d0f0893500b09c5f9c5cb470f819fe165229fde3ae4ad332318836e48aa63            26470 main/dep11/icons-128x128.tar.gz
+ e3c96da00c2ee130ba72bc882267093a12ef78842927401d07efd029ede42d8d3490517eb1638b908ddd50d7a77525e241c3bc659253365c5888e1408b3aa0cc            10240 main/dep11/icons-64x64.tar
+ 69e42077fc85cdc16567925ef1b508eeeced5ae7e6e4ed6c7da762e9f7ff354cee6e009b1ddf119fe55916ad48060119298ca3ab180a1aaa80f5542f4707aa50             7794 main/dep11/icons-64x64.tar.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEgOPewHZrFHn7Dto+b0auq3uItZEFAmssaB0ACgkQb0auq3uI
+tZFUBQ/+LBgVkSz6slf1cyLdLS0BqXYws3EBpzg2kiFCHKc0V2QAsRGQYVJYMgyH
+b3hUIyCi2wndfsSQO+thGRXD0wpJS6m79vIzKtLK3Pg/2XBmfj8LKVQTx8UWd69n
+A0DgJTHQ3qYkm02ZofKb4ZBOxQ8uSwHgCgNDWXyM/X9reaJk6NTu4F6U/5WLfI8d
+1fCOl6LAPRI3cQYXbbhrYVgS01qFcADlYC6Zj+AmntxdGX0juhl6KItkZTpaG7Hr
+vj5C4IyiM/0am05VWJ3sP4IuXz42RS8TTma804IwgS9NzhBLfKySkVQCNc5PDFen
+f723oxE23cOaVvwHxuPdVwfZU2PW9XCgVJ1TbTdJ/ch9XbQtV4vdKgZLflcaXP6B
+hZzQvb0EfRhBLAv3+ITFO+cJipaATCpesiwE1Mffiqvv0/0oCHEqyAdGUElve/Ab
+dOPP9bVxrc+hGOX7YYvOzeFQBgWavyWSq29zKhEUDQJg5Suas9qu3tvANPK/+M2h
+YJYNmbfLQTh0dBQIGdHkQJL+zgq0Xtveyp2VeZ1AQ18BJYQmqkm4WSrcy6qA8LON
+pyFDXt2Xg6zXnyaFMV2O6WcJxUOOKliHj+JXrO7mDZ/I2CGn2g1myqdwg1Cr0IPz
+1C19fe/Q5tPdWF37Q/5lD+WcrX9CSVY+edx8X3x8XApQIiW4gBE=
+=mnZh
+-----END PGP SIGNATURE-----
