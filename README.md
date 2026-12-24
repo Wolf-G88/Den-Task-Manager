@@ -33,7 +33,8 @@ are held by the desktop, as for every program, and are not in these figures. The
 
 ## Install
 
-Download it from [Releases](https://github.com/Wolf-G88/Den-Task-Manager/releases/latest). Then:
+Download it from [Releases](https://github.com/Wolf-G88/Den-Task-Manager/releases),
+or build it yourself with `pkg/make.sh`, see [Building](#building). Then:
 
 - Debian, Ubuntu and Kubuntu: `sudo apt install ./den-task-manager_0.1.2_amd64.deb`
 - Anywhere else: unpack the archive and run `./install.sh`, or just run `./den-task-manager`
